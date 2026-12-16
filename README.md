@@ -1,6 +1,6 @@
 # AutiSmart — AI-Assisted Autism Care & Assessment Platform
 
-> **Browser preview:** [AutiSmart caregiver-support preview](https://alishah1029384756.github.io/AliShah1029384756/demos/#autismart) — non-diagnostic sample workflow; not connected to the original backend.
+> **Browser preview:** [AutiSmart caregiver-support preview](https://alishah1029384756.github.io/AliShah1029384756/demos/autismart/) — non-diagnostic sample workflow; not connected to the original backend.
 
 
 **Repository contributor:** [Syed Muhammad Ali Naqvi](https://github.com/AliShah1029384756) — **FAST-NUCES BSCS graduate (2022–2026)**. This is a collaborative FAST-NUCES Final Year Project; my documented contribution is Full-Stack Development & AI Integration. See the [professional portfolio](https://alishah1029384756.github.io/AliShah1029384756/) for my project case study.
@@ -9,9 +9,9 @@
 
 ### Live Demo & Case Study
 
-**[Open AutiSmart (Frontend)](https://auti-smart-rosy.vercel.app)** · **[Portfolio Case Study](https://alishah1029384756.github.io/AliShah1029384756/projects/autismart.html)**
+**[Open Standalone AutiSmart Demo](https://alishah1029384756.github.io/AliShah1029384756/demos/autismart/)** · **[Portfolio Case Study](https://alishah1029384756.github.io/AliShah1029384756/projects/autismart.html)**
 
-> **Deployment note:** The project was deployed and used for the team's FYP demonstration/presentation. Because the live environment depends on external services and credentials, some features may become unavailable over time or run with mock data. The public repository does not contain original secrets; use your own environment configuration for full reproduction.
+> **Deployment note:** The original hosted frontend is no longer maintained as a public demo. The portfolio now includes a standalone browser-based preview with fictional sample data; backend-dependent features are not connected. The public repository does not contain original secrets; use your own environment configuration for full reproduction.
 
 ### Source Code
 
