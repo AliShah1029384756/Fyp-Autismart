@@ -215,3 +215,8 @@ MIT License. See `LICENSE` for details.
 ---
 
 **Built and presented as a Final Year Project at FAST-NUCES.**
+
+## Portfolio Directory
+
+- **Projects and case studies:** https://alishah1029384756.github.io/AliShah1029384756/projects.html
+- **Interactive demos gallery:** https://alishah1029384756.github.io/AliShah1029384756/demos/
