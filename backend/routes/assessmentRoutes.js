@@ -4,6 +4,7 @@ import Child from '../models/Child.js';
 import { authMiddleware, roleMiddleware } from '../middleware/index.js';
 import assessmentResultService from '../services/assessmentResult.service.js';
 import childQuizService from '../services/childQuiz.service.js';
+import { canAccessChildAssessment } from '../middleware/assessmentAccessPolicy.js';
 
 const router = express.Router();
 
@@ -68,7 +69,7 @@ router.get('/child/:childId/quiz', async (req, res) => {
     const child = await Child.findById(childId).lean();
     if (!child) return res.status(404).json({ success: false, message: 'Child not found' });
 
-    if (req.user.role !== 'admin' && child.caregiverId.toString() !== req.user._id.toString()) {
+    if (!canAccessChildAssessment(req.user, child)) {
       return res.status(403).json({ success: false, message: 'Access denied' });
     }
 
@@ -118,7 +119,7 @@ router.post('/results', async (req, res) => {
     const child = await Child.findById(childId).lean();
     if (!child) return res.status(404).json({ success: false, message: 'Child not found' });
 
-    if (req.user.role !== 'admin' && child.caregiverId.toString() !== req.user._id.toString()) {
+    if (!canAccessChildAssessment(req.user, child)) {
       return res.status(403).json({ success: false, message: 'Access denied' });
     }
 
@@ -148,7 +149,7 @@ router.get('/child/:childId/results', async (req, res) => {
     const child = await Child.findById(childId).lean();
     if (!child) return res.status(404).json({ success: false, message: 'Child not found' });
 
-    if (req.user.role !== 'admin' && child.caregiverId.toString() !== req.user._id.toString()) {
+    if (!canAccessChildAssessment(req.user, child)) {
       return res.status(403).json({ success: false, message: 'Access denied' });
     }
 

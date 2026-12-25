@@ -1,11 +1,15 @@
 import express from 'express';
 import * as childController from '../controllers/childController.js';
 import { verifyToken } from '../middleware/index.js';
+import { restrictChildRouteAccess } from '../middleware/childAccessPolicy.js';
 
 const router = express.Router();
 
 // All routes require authentication
 router.use(verifyToken);
+
+// Temporary fail-closed access policy, covered by backend unit tests.
+router.use(restrictChildRouteAccess);
 
 // Get all children (for experts and admins)
 router.get('/all-children', childController.getAllChildren);

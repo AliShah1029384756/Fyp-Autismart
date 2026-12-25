@@ -183,6 +183,12 @@ cd frontend && npm install && npm run dev
 
 Backend: `http://localhost:5000` · Frontend: `http://localhost:5173` · Health: `http://localhost:5000/health`
 
+## Security remediation — expert child access
+
+The working branch `security/batch-02-expert-access` applies a temporary fail-closed policy: expert-role users receive HTTP 403 for the caregiver/child API route group because the current data model does not establish expert-to-child assignments. Caregiver owner-scoped flows and the existing administrator workflows are not intentionally changed by this guard.
+
+This is a temporary access restriction, not the final assignment feature. Restore expert access only after implementing and testing explicit expert–child assignments and enforcing them on every child profile, activity, assessment, recommendation, report and attachment/data endpoint. No production deployment or runtime regression test is claimed by this source change.
+
 ## Security Notes
 
 - Keep secrets outside Git
@@ -220,3 +226,19 @@ MIT License. See `LICENSE` for details.
 
 - **Projects and case studies:** https://alishah1029384756.github.io/AliShah1029384756/projects.html
 - **Interactive demos gallery:** https://alishah1029384756.github.io/AliShah1029384756/demos/
+
+
+## Automated verification update — 25 December 2026
+
+- Added four Express HTTP-level tests for the temporary child-route role gate, alongside four focused policy unit tests.
+- GitHub Actions completed successfully: **8/8 tests passed**.
+- The HTTP harness injects a simulated authenticated role before the real policy middleware. It verifies expert HTTP 403 and caregiver/admin pass-through, but does not execute the production JWT verifier, MongoDB, child ownership handlers or assessment endpoints.
+- The temporary expert restriction remains in place until explicit expert–child assignment authorization is implemented and reviewed by the team.
+
+
+## Assessment ownership policy test update — 25 December 2026
+
+- Extracted the caregiver/admin ownership decision into `backend/middleware/assessmentAccessPolicy.js` and wired the existing personalized quiz, result submission and result-history routes to use the shared policy.
+- Added five tests: owning caregiver allowed, other caregiver denied, admin allowed, expert denied without assignment, and missing identity/ownership denied.
+- GitHub Actions passed **13/13 tests** across assessment ownership policy, temporary child-route role gate and HTTP middleware-harness suites.
+- These remain policy/HTTP middleware-harness tests, not production JWT + MongoDB route integration tests. Expert access is still intentionally blocked until an explicit assignment model is designed and reviewed by the team.
