@@ -226,3 +226,11 @@ MIT License. See `LICENSE` for details.
 
 - **Projects and case studies:** https://alishah1029384756.github.io/AliShah1029384756/projects.html
 - **Interactive demos gallery:** https://alishah1029384756.github.io/AliShah1029384756/demos/
+
+
+## Automated verification update — 25 December 2026
+
+- Added four Express HTTP-level tests for the temporary child-route role gate, alongside four focused policy unit tests.
+- GitHub Actions completed successfully: **8/8 tests passed**.
+- The HTTP harness injects a simulated authenticated role before the real policy middleware. It verifies expert HTTP 403 and caregiver/admin pass-through, but does not execute the production JWT verifier, MongoDB, child ownership handlers or assessment endpoints.
+- The temporary expert restriction remains in place until explicit expert–child assignment authorization is implemented and reviewed by the team.
