@@ -183,6 +183,12 @@ cd frontend && npm install && npm run dev
 
 Backend: `http://localhost:5000` · Frontend: `http://localhost:5173` · Health: `http://localhost:5000/health`
 
+## Security remediation — expert child access
+
+The working branch `security/batch-02-expert-access` applies a temporary fail-closed policy: expert-role users receive HTTP 403 for the caregiver/child API route group because the current data model does not establish expert-to-child assignments. Caregiver owner-scoped flows and the existing administrator workflows are not intentionally changed by this guard.
+
+This is a temporary access restriction, not the final assignment feature. Restore expert access only after implementing and testing explicit expert–child assignments and enforcing them on every child profile, activity, assessment, recommendation, report and attachment/data endpoint. No production deployment or runtime regression test is claimed by this source change.
+
 ## Security Notes
 
 - Keep secrets outside Git
