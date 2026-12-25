@@ -7,6 +7,22 @@ const router = express.Router();
 // All routes require authentication
 router.use(verifyToken);
 
+// TEMPORARY FAIL-CLOSED POLICY:
+// Expert-to-child assignments are not represented in the current data model.
+// Until a verified assignment model and ownership checks exist, experts must
+// not access caregiver/child records through this route group. Caregivers keep
+// owner-scoped access and administrators retain the existing admin workflows.
+router.use((req, res, next) => {
+  if (req.user?.role === 'expert') {
+    return res.status(403).json({
+      success: false,
+      message: 'Expert access to child records is temporarily unavailable until assignment-based authorization is implemented.'
+    });
+  }
+
+  return next();
+});
+
 // Get all children (for experts and admins)
 router.get('/all-children', childController.getAllChildren);
 
