@@ -234,3 +234,11 @@ MIT License. See `LICENSE` for details.
 - GitHub Actions completed successfully: **8/8 tests passed**.
 - The HTTP harness injects a simulated authenticated role before the real policy middleware. It verifies expert HTTP 403 and caregiver/admin pass-through, but does not execute the production JWT verifier, MongoDB, child ownership handlers or assessment endpoints.
 - The temporary expert restriction remains in place until explicit expert–child assignment authorization is implemented and reviewed by the team.
+
+
+## Assessment ownership policy test update — 25 December 2026
+
+- Extracted the caregiver/admin ownership decision into `backend/middleware/assessmentAccessPolicy.js` and wired the existing personalized quiz, result submission and result-history routes to use the shared policy.
+- Added five tests: owning caregiver allowed, other caregiver denied, admin allowed, expert denied without assignment, and missing identity/ownership denied.
+- GitHub Actions passed **13/13 tests** across assessment ownership policy, temporary child-route role gate and HTTP middleware-harness suites.
+- These remain policy/HTTP middleware-harness tests, not production JWT + MongoDB route integration tests. Expert access is still intentionally blocked until an explicit assignment model is designed and reviewed by the team.
